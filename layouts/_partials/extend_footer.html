@@ -1,0 +1,20 @@
+{{- /* Ligne rouge de la barre de navigation : suit la progression du défilement, comme sur mon portfolio. */ -}}
+<script>
+(function () {
+  var nav = document.querySelector('.header-nav');
+  if (!nav) return;
+  var bar = document.createElement('div');
+  bar.className = 'nav-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  nav.appendChild(bar);
+  var tick = false;
+  function update() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+    tick = false;
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>

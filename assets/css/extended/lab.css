@@ -412,3 +412,55 @@ html { scroll-behavior: smooth; }
   @keyframes lab-drift { 0%, 100% { background-position: 0% 0%, 0% 0%, 50% 50%; } 50% { background-position: 8% 6%, -6% -4%, 50% 50%; } }
   .home-info { background-size: 120% 120%, 120% 120%, 100% 100%; animation: lab-drift 18s ease-in-out infinite; }
 }
+
+/* Nav reprise de mon portfolio : barre flottante en pilule, verre dépoli, ligne rouge de progression */
+.header {
+  position: sticky; top: 0; z-index: 50; border: 0; background: transparent;
+  padding: 12px 12px 0;
+}
+.header-nav {
+  position: relative; max-width: none; margin: 0; overflow: hidden;
+  height: 60px; line-height: normal; padding: 0 10px 0 26px;
+  display: flex; flex-wrap: nowrap; align-items: center; column-gap: 4px;
+  border-radius: 999px;
+  background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.6));
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 12px 40px -12px rgba(0,0,0,.2);
+}
+:root[data-theme="dark"] .header-nav {
+  background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.06));
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 40px -12px rgba(0,0,0,.7);
+}
+/* Logo à gauche, menu puis bouton clair/foncé à droite */
+.header-nav .logo { display: contents; }
+.header-nav .logo > a { order: 1; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1; margin-right: auto; }
+#menu { order: 2; margin: 0; column-gap: 2px; }
+#menu li a > span { padding: 8px 16px; line-height: 1; font-size: 13px; font-weight: 600; color: var(--secondary); border-radius: 999px; }
+#menu li a:hover > span:not(.active) { color: var(--red); background: rgba(0,0,0,.05); }
+:root[data-theme="dark"] #menu li a:hover > span:not(.active) { background: rgba(255,255,255,.06); }
+#menu li a > span.active { background: var(--primary); color: var(--theme); font-weight: 700; }
+#menu li a:hover > span.active { background: var(--primary); }
+.header-nav .logo-switches { order: 3; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--border); height: 20px; }
+#theme-toggle:hover { color: var(--red); }
+/* Ligne rouge en bas de la barre : avance avec le défilement */
+.nav-progress {
+  position: absolute; left: 24px; right: 24px; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--red); transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+.home-info { margin-top: 12px; }
+@media (max-width: 760px) {
+  .header { padding: 8px 8px 0; }
+  .header-nav { height: auto; flex-wrap: wrap; border-radius: 22px; padding: 12px 10px 8px 18px; row-gap: 6px; }
+  .header-nav .logo > a { font-size: 17px; }
+  #menu { order: 4; width: 100%; overflow-x: auto; margin-left: -8px; }
+  #menu li a > span { padding: 7px 10px; font-size: 13px; }
+}
+
+/* Colonne des articles un peu plus large (accueil et pages d'article) */
+:root { --main-width: 800px; }
+@media (max-width: 760px) {
+  .header-nav .logo-switches { border-left: 0; padding-left: 0; }
+  #menu { margin-left: -9px; column-gap: 0; justify-content: space-between; width: calc(100% + 9px); }
+  #menu li a > span { padding: 7px 8px; font-size: 13px; }
+}
+@media (max-width: 380px) { #menu li a > span { padding: 7px 6px; font-size: 12.5px; } }
