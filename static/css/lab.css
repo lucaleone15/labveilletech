@@ -52,22 +52,11 @@ nav a:hover, nav a.on { color: var(--text); }
 .label, .kicker { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
 /* Hero */
-.hero { position: relative; padding: 110px 0 96px; }
-.hero > *:not(.hero-rings) { position: relative; }
-.hero-rings {
-  position: absolute; top: 20px; right: -120px; width: 520px; height: 520px;
-  fill: none; stroke: var(--text); stroke-opacity: .07; stroke-width: 1.2;
-  pointer-events: none;
-}
-.hero .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; margin-bottom: 28px; }
-.hero .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--red); vertical-align: middle; margin-right: 12px; }
-.hero .big { font-size: clamp(44px, 9vw, 92px); line-height: .98; letter-spacing: -.04em; }
-.hero .big .u { background: linear-gradient(var(--red), var(--red)) 0 92% / 100% 6px no-repeat; }
-.dot.pulse { display: inline-block; animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@media (prefers-reduced-motion: reduce) { .dot.pulse { animation: none; } }
-.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 40px; font-size: 14px; color: var(--muted); }
-.stats b { color: var(--text); font-size: 22px; font-weight: 800; margin-right: 6px; }
+.hero { padding: 120px 0 104px; }
+.hero .kicker { font-size: 13px; margin-bottom: 24px; }
+.hero .big { font-size: clamp(44px, 8.5vw, 84px); line-height: 1; letter-spacing: -.035em; }
+.hero .intro-text { margin-top: 28px; }
+.stats { margin-top: 20px; font-size: 13px; color: var(--muted); }
 
 /* À la une */
 .feature { display: block; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-bottom: 72px; transition: border-color .2s, transform .2s; }
@@ -249,8 +238,7 @@ body > footer a:hover { color: var(--red); }
   .logo { font-size: 16px; }
   nav { gap: 14px; font-size: 13px; }
   .intro { padding: 72px 0 64px; }
-  .hero { padding: 64px 0 64px; }
-  .hero-rings { width: 340px; height: 340px; right: -150px; top: 0; }
+  .hero { padding: 72px 0 64px; }
   ol.posts.thumbs li a {
     grid-template-columns: 72px 1fr;
     grid-template-areas: "th t" "th c";

@@ -2,18 +2,10 @@
 {{- $posts := (where .Site.RegularPages "Section" "posts").ByWeight }}
 {{- $signals := where $posts "Params.source_url" "!=" nil }}
 <section class="hero">
-  <svg class="hero-rings" viewBox="0 0 600 600" aria-hidden="true">
-    <circle cx="300" cy="190" r="170"/><circle cx="190" cy="300" r="170"/>
-    <circle cx="410" cy="300" r="170"/><circle cx="300" cy="410" r="170"/>
-  </svg>
   <p class="kicker">Lab de veille · M53</p>
-  <h1 class="big">Ma veille sur <b>l'IA</b> au service de <b class="u">l'humain</b><span class="dot pulse">.</span></h1>
+  <h1 class="big">Ma veille sur <b>l'IA</b> au service de <b>l'humain</b><span class="dot">.</span></h1>
   {{ with .Content }}<div class="intro-text">{{ . }}</div>{{ end }}
-  <p class="stats">
-    <span><b>{{ len $posts }}</b> articles</span>
-    <span><b>{{ len $signals }}</b> signaux analysés</span>
-    <span><b>{{ len .Site.Taxonomies.categories }}</b> sous-domaines</span>
-  </p>
+  <p class="stats">{{ len $posts }} articles · {{ len $signals }} signaux analysés · {{ len .Site.Taxonomies.categories }} sous-domaines</p>
 </section>
 
 {{- with index $signals 0 }}
