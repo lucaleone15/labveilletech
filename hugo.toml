@@ -11,7 +11,7 @@ pluralizeListTitles = false
   tag = 'tags'
 
 [params]
-  description = "Ma veille sur l'IA au service de l'humain. Luca Leone, Ingénierie des médias, HEIG-VD."
+  description = "Ma veille sur l'IA au service de l'humain. Luca Leone."
   author = 'Luca Leone'
   hideMadeWithLine = true
 
