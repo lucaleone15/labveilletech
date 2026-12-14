@@ -1,0 +1,12 @@
+{{- /* Navigation entre articles : deux boutons sobres. Basé sur le partial de PaperMod. */}}
+{{- $pages := partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+{{- if and (gt (len $pages) 1) (in $pages . ) }}
+<nav class="paginav">
+  {{- with $pages.Next . }}
+  <a class="prev" href="{{ .RelPermalink }}"><span class="title">← Précédent</span><span class="name">{{ .Name }}</span></a>
+  {{- end }}
+  {{- with $pages.Prev . }}
+  <a class="next" href="{{ .RelPermalink }}"><span class="title">Suivant →</span><span class="name">{{ .Name }}</span></a>
+  {{- end }}
+</nav>
+{{- end }}
