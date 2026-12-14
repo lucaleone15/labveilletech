@@ -380,3 +380,35 @@ html { scroll-behavior: smooth; }
 }
 .post-entry:hover { background: var(--soft); }
 @media (max-width: 600px) { .post-entry, .home-info + .post-entry { padding: 14px 12px; margin: 0 -12px 4px; } }
+
+/* Animations discrètes (coupées si le visiteur demande moins d'animations) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Changement de page : fondu doux entre deux pages */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+  /* Survol des articles : fond en fondu et petite flèche qui glisse */
+  .post-entry { transition: background .2s ease; }
+  .post-entry .entry-header h2::after {
+    content: "→"; display: inline-block; margin-left: 8px; color: var(--red);
+    opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .2s ease;
+  }
+  .post-entry:hover .entry-header h2::after { opacity: 1; transform: none; }
+
+  /* Apparition de la liste : un article après l'autre */
+  @keyframes lab-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .post-entry { animation: lab-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .post-entry:nth-of-type(2) { animation-delay: .06s; }
+  .post-entry:nth-of-type(3) { animation-delay: .12s; }
+  .post-entry:nth-of-type(4) { animation-delay: .18s; }
+  .post-entry:nth-of-type(5) { animation-delay: .24s; }
+  .post-entry:nth-of-type(n+6) { animation-delay: .3s; }
+
+  /* Hero : texte en fondu au chargement, dégradé qui bouge très lentement */
+  .home-info .entry-header, .home-info .entry-content > p:not(.scroll) { animation: lab-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .home-info .entry-content > p:not(.scroll) { animation-delay: .12s; }
+  .home-info .entry-content > p:not(.scroll) + p:not(.scroll) { animation-delay: .22s; }
+  .home-info .entry-content p.scroll { animation: lab-rise .7s .35s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes lab-drift { 0%, 100% { background-position: 0% 0%, 0% 0%, 50% 50%; } 50% { background-position: 8% 6%, -6% -4%, 50% 50%; } }
+  .home-info { background-size: 120% 120%, 120% 120%, 100% 100%; animation: lab-drift 18s ease-in-out infinite; }
+}
