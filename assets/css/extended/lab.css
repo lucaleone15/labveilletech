@@ -272,3 +272,12 @@ html { scroll-behavior: smooth; }
 #menu li a:hover > span.active { background: var(--red); }
 @media (max-width: 600px) { #menu li a > span { padding: 0 9px; line-height: 28px; } }
 @media (max-width: 600px) { #menu { column-gap: 0; } #menu li a > span { padding: 0 7px; font-size: 13.5px; } }
+
+/* Phrase du domaine : une grande phrase, sans encadré */
+.post-content .callout {
+  display: block; padding: 0; background: none; border-radius: 0;
+  font-size: clamp(24px, 3.6vw, 30px); line-height: 1.3; font-weight: 800; letter-spacing: -.02em;
+  color: var(--primary); margin: 8px 0 20px;
+}
+.post-content .callout::before { content: none; }
+.post-content .callout { font-size: 20px; line-height: 1.45; font-weight: 700; letter-spacing: -.01em; margin: 4px 0 16px; }
