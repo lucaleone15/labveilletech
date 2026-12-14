@@ -72,7 +72,7 @@ Mon ordre actuel :
 
 J'écris mes articles en Markdown. [Hugo](https://gohugo.io/) les transforme en pages HTML. Le code est sur GitHub. À chaque push sur `main`, une GitHub Action construit le site avec `hugo --minify` et publie le résultat sur la branche `gh-pages`. GitHub Pages le sert ensuite.
 
-Le thème est [Bear Blog](https://github.com/janraasch/hugo-bearblog/), installé en sous-module Git. Je l'ai choisi avec les critères du cours.
+Le thème est [Bear Blog](https://github.com/janraasch/hugo-bearblog/), copié directement dans le dossier `themes/` du site, sans sous-module Git. Je l'ai choisi avec les critères du cours.
 
 | Critère | Bear Blog |
 |---|---|
@@ -97,7 +97,7 @@ Le cours définit la dette technique comme l'accumulation des risques pris tout 
 | Choix | Type | Pourquoi |
 |---|---|---|
 | Hugo | Inévitable | Un bon choix aujourd'hui, mais rien ne garantit que ce soit encore le meilleur dans quelques années. |
-| Thème en sous-module et mes gabarits | Assumée | J'ai remplacé une partie des gabarits de Bear Blog. Si le thème change, je devrai les adapter. |
+| Thème copié et mes gabarits | Assumée | Le thème est copié dans le dépôt, pas en sous-module : le site ne dépend de personne pour se construire, mais il ne reçoit plus les mises à jour de Bear Blog. Et j'ai remplacé une partie de ses gabarits. |
 | Versions figées | Assumée | Hugo 0.172.2 et des actions GitHub en version fixe. Le site reste stable, mais je devrai les mettre à jour à la main. |
 | Script de recherche et de filtre | Assumée | J'ai ajouté un petit script JavaScript à la page Articles. Sans lui, la liste reste complète, mais c'est du code de plus à maintenir. |
 | Hébergement GitHub Pages | Inévitable | Mon site dépend d'une plateforme dont je ne contrôle ni les conditions ni l'avenir. |
