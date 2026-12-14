@@ -300,3 +300,6 @@ html { scroll-behavior: smooth; }
 .home-info .entry-header h1 { font-size: clamp(40px, 7vw, 72px); }
 .home-info .entry-content { font-size: 19px; max-width: 760px; }
 @media (max-width: 600px) { .home-info { --hero-w: calc(100vw - 32px); } .home-info .entry-content { font-size: 17px; } }
+/* Hero centré */
+.home-info { text-align: center; align-items: center; }
+.home-info .entry-content { margin-left: auto; margin-right: auto; max-width: 680px; }
