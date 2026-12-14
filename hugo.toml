@@ -30,7 +30,8 @@ enableRobotsTXT = true
   ShowWordCount = false
   ShowShareButtons = false
   ShowRssButtonInSectionTermList = false
-  ShowToc = false
+  ShowToc = true
+  TocOpen = true
   hideFooter = false
   DateFormat = '2 January 2006'
 
