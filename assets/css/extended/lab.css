@@ -307,3 +307,7 @@ html { scroll-behavior: smooth; }
 .home-info { text-align: left; align-items: center; }
 .home-info .entry-header, .home-info .entry-content { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
 .home-info .entry-content p.scroll { text-align: center; }
+/* Bouton du hero remonté */
+.home-info { padding-bottom: 150px; }
+.home-info .entry-content p.scroll { bottom: 72px; }
+@media (max-width: 600px) { .home-info { padding-bottom: 130px; } .home-info .entry-content p.scroll { bottom: 56px; } }
