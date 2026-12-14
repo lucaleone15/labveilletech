@@ -464,3 +464,6 @@ html { scroll-behavior: smooth; }
   #menu li a > span { padding: 7px 8px; font-size: 13px; }
 }
 @media (max-width: 380px) { #menu li a > span { padding: 7px 6px; font-size: 12.5px; } }
+/* Espace entre le hero et le premier article */
+.main .home-info + .post-entry { margin-top: 48px; }
+@media (max-width: 600px) { .main .home-info + .post-entry { margin-top: 32px; } }
