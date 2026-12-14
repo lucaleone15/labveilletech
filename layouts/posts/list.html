@@ -1,0 +1,73 @@
+{{- /* Page Articles : recherche, filtre par catégorie et par tag, directement au-dessus de la liste. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <p class="post-description">Tous mes articles de veille. Cherche un mot ou filtre par catégorie et par tag.</p>
+</header>
+
+<div class="finder">
+  <label class="finder-search">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="finder-q" type="search" placeholder="Chercher un article, un mot…" autocomplete="off" aria-label="Chercher un article">
+  </label>
+
+  <div class="finder-row" role="group" aria-label="Catégories">
+    <span class="finder-label">Catégorie</span>
+    <button type="button" class="chip is-on" data-cat="">Toutes</button>
+    {{- range site.Taxonomies.categories.ByCount }}
+    <button type="button" class="chip" data-cat="{{ .Page.Title | lower }}">{{ .Page.Title }} <small>{{ .Count }}</small></button>
+    {{- end }}
+  </div>
+
+  <div class="finder-row" role="group" aria-label="Tags">
+    <span class="finder-label">Tags</span>
+    {{- range site.Taxonomies.tags.Alphabetical }}
+    <button type="button" class="chip chip-tag" data-tag="{{ .Page.Title | lower }}">{{ .Page.Title }}</button>
+    {{- end }}
+  </div>
+</div>
+
+<p class="finder-count" id="finder-count" aria-live="polite"></p>
+
+<div id="finder-list">
+{{- range .RegularPages }}
+  {{- $cats := apply (.Params.categories | default slice) "lower" "." }}
+  {{- $tags := apply (.Params.tags | default slice) "lower" "." }}
+  <article class="post-entry" data-cats="{{ delimit $cats "|" }}" data-tags="{{ delimit $tags "|" }}"
+    data-text="{{ printf "%s %s %s %s" .Title (.Summary | plainify) (delimit $cats " ") (delimit $tags " ") | lower }}">
+    <header class="entry-header"><h2>{{ .Title }}</h2></header>
+    <div class="entry-content"><p>{{ .Summary | plainify | htmlUnescape }}</p></div>
+    <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+    <a class="entry-link" aria-label="Lire {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+{{- end }}
+</div>
+<p class="finder-empty" id="finder-empty" hidden>Aucun article ne correspond. <button type="button" id="finder-reset">Tout afficher</button></p>
+
+<script>
+(function () {
+  var q = document.getElementById('finder-q'), items = [].slice.call(document.querySelectorAll('#finder-list .post-entry'));
+  var count = document.getElementById('finder-count'), empty = document.getElementById('finder-empty');
+  var state = { cat: '', tag: '' };
+  var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  function render() {
+    var words = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
+    items.forEach(function (el) {
+      var ok = (!state.cat || el.dataset.cats.split('|').indexOf(state.cat) > -1)
+        && (!state.tag || el.dataset.tags.split('|').indexOf(state.tag) > -1)
+        && words.every(function (w) { return norm(el.dataset.text).indexOf(w) > -1; });
+      el.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = n + (n > 1 ? ' articles' : ' article');
+    empty.hidden = n > 0;
+    document.querySelectorAll('[data-cat]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.cat === state.cat); });
+    document.querySelectorAll('[data-tag]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tag === state.tag); });
+  }
+  document.querySelectorAll('[data-cat]').forEach(function (b) { b.addEventListener('click', function () { state.cat = b.dataset.cat; render(); }); });
+  document.querySelectorAll('[data-tag]').forEach(function (b) { b.addEventListener('click', function () { state.tag = state.tag === b.dataset.tag ? '' : b.dataset.tag; render(); }); });
+  q.addEventListener('input', render);
+  document.getElementById('finder-reset').addEventListener('click', function () { q.value = ''; state = { cat: '', tag: '' }; render(); });
+  render();
+})();
+</script>
+{{- end }}

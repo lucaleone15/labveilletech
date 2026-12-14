@@ -42,10 +42,10 @@ enableRobotsTXT = true
     Title = "Salut, moi c'est Luca."
     Content = """J'aime la technologie quand elle répond à un vrai besoin. Plus tard, je me vois product owner ou product manager, proche des utilisateurs.
 
-Ici, c'est mon lab de veille : **l'IA au service de l'humain**. Comprendre les besoins pour concevoir. [En savoir plus sur moi →](about/)
+Ici, c'est mon lab de veille : **l'IA au service de l'humain**. Comprendre les besoins pour concevoir.
 
-[Voir les articles ↓](#articles)
-{#articles .scroll}"""
+[Voir les articles](posts/) [À propos de moi](about/)
+{.scroll}"""
 
   [params.search]
     fields = ['title', 'tags', 'summary', 'content']
@@ -55,18 +55,7 @@ Ici, c'est mon lab de veille : **l'IA au service de l'humain**. Comprendre les 
   name = 'Articles'
   pageRef = '/posts'
   weight = 1
-[[menus.main]]
-  name = 'Catégories'
-  pageRef = '/categories'
-  weight = 2
-[[menus.main]]
-  name = 'Tags'
-  pageRef = '/tags'
-  weight = 3
-[[menus.main]]
-  name = 'Recherche'
-  pageRef = '/search'
-  weight = 4
+# Catégories, tags et recherche : directement sur la page Articles
 [[menus.main]]
   name = 'À propos'
   pageRef = '/about'
