@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://lucaleone15.github.io/labveilletech/sitemap.xml
