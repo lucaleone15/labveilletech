@@ -1,0 +1,27 @@
+baseURL = 'https://lucaleone15.github.io/labveilletech/'
+locale = 'fr-ch'
+defaultContentLanguage = 'fr'
+title = 'Lab veille tech'
+theme = 'hugo-bearblog'
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[params]
+  description = "Ma veille sur l'IA au service de l'humain. Luca Leone, Ingénierie des médias, HEIG-VD."
+  author = 'Luca Leone'
+  hideMadeWithLine = true
+
+[[menus.main]]
+  name = 'Accueil'
+  pageRef = '/'
+  weight = 1
+[[menus.main]]
+  name = 'Articles'
+  pageRef = '/posts'
+  weight = 2
+[[menus.main]]
+  name = 'À propos'
+  pageRef = '/about'
+  weight = 3
