@@ -1,0 +1,12 @@
+{{/* Liste numérotée d'articles. Reçoit une collection de pages. */}}
+<ol class="posts">
+  {{- range $i, $p := . }}
+  <li><a href="{{ $p.RelPermalink }}">
+    <span class="n">{{ printf "%02d" (add $i 1) }}</span>
+    <span class="t">{{ $p.Title }}</span>
+    <span class="c">{{ with $p.GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+  </a></li>
+  {{- else }}
+  <li class="empty">Pas encore d'article.</li>
+  {{- end }}
+</ol>

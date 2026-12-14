@@ -3,3 +3,4 @@ resources/
 .hugo_build.lock
 .superpowers/
 .DS_Store
+.claude/

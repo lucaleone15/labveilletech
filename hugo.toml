@@ -3,6 +3,8 @@ locale = 'fr-ch'
 defaultContentLanguage = 'fr'
 title = 'Lab veille tech'
 theme = 'hugo-bearblog'
+titleCaseStyle = 'none'
+pluralizeListTitles = false
 
 [taxonomies]
   category = 'categories'

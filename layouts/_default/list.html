@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="page-head">
+  {{ if .Data.Singular }}<p class="kicker">{{ if eq .Data.Plural "categories" }}Catégorie{{ else }}Tag{{ end }}</p>{{ end }}
+  <h1 class="h1">{{ .Title }}<span class="dot">.</span></h1>
+  {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+</section>
+{{ partial "post_list.html" .Pages.ByWeight }}
+{{ if not .Data.Singular }}
+<p class="browse">Par catégorie : {{ range $i, $t := .Site.Taxonomies.categories.Alphabetical }}{{ if $i }} · {{ end }}<a href="{{ $t.Page.RelPermalink }}">{{ $t.Page.LinkTitle }}</a>{{ end }}</p>
+<p class="browse">Par tag : {{ range $i, $t := .Site.Taxonomies.tags.Alphabetical }}{{ if $i }} · {{ end }}<a href="{{ $t.Page.RelPermalink }}">#{{ $t.Page.LinkTitle }}</a>{{ end }}</p>
+{{ end }}
+{{ end }}

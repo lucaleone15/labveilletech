@@ -1,0 +1,144 @@
+/* Lab veille tech : style minimaliste (maquette v3, voir docs/maquette).
+   Blanc, noir, gris, un seul accent rouge. Une seule police. */
+:root {
+  --bg: #FFFFFF;
+  --text: #0A0A0C;
+  --body: #2a2a30;
+  --muted: #6b6b75;
+  --line: rgba(0, 0, 0, .1);
+  --red: #C50E36;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.7 "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; text-decoration: none; }
+.dot { color: var(--red); }
+
+/* En-tête */
+body > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 40px 0;
+}
+.logo { font-weight: 800; font-size: 18px; letter-spacing: -.02em; white-space: nowrap; }
+nav { display: flex; gap: 20px; white-space: nowrap; font-size: 14px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--text); }
+
+/* Accueil */
+.intro { padding: 120px 0 100px; }
+.big {
+  font-weight: 500;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: var(--muted);
+}
+.big b { color: var(--text); font-weight: 800; }
+.intro-text { margin-top: 32px; color: var(--muted); max-width: 480px; }
+
+.label, .kicker { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+/* Listes numérotées */
+ol.posts { list-style: none; border-top: 1px solid var(--line); }
+ol.posts li a {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+ol.posts .n { width: 24px; flex: none; font-size: 13px; color: var(--muted); }
+ol.posts .t { flex: 1; font-weight: 500; }
+ol.posts .c { font-size: 13px; color: var(--muted); white-space: nowrap; }
+ol.posts li a:hover .t { color: var(--red); }
+ol.posts .empty { padding: 22px 0; color: var(--muted); }
+
+/* Pages de liste */
+.page-head { padding: 100px 0 56px; }
+.h1, .prose h1 {
+  font-weight: 800;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.lead { color: var(--muted); margin-top: 16px; }
+.browse { margin-top: 32px; font-size: 14px; color: var(--muted); }
+.browse a:hover { color: var(--red); }
+
+/* Article */
+.art { padding: 100px 0 0; }
+.art > .c { font-size: 13px; color: var(--muted); }
+.art > .c:hover { color: var(--red); }
+.art h1 {
+  font-weight: 800;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin: 12px 0 20px;
+  overflow-wrap: anywhere;
+}
+.art .meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.art .src {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--red);
+  padding-bottom: 2px;
+}
+.art .src:hover { color: var(--red); }
+
+.prose { margin-top: 64px; color: var(--body); }
+.prose p, .prose ul, .prose ol { margin-bottom: 1.3em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li { margin-bottom: .4em; }
+.prose h2 { font-weight: 700; font-size: 20px; color: var(--text); margin: 2.4em 0 .5em; }
+.prose h3 { font-weight: 700; font-size: 17px; color: var(--text); margin: 1.8em 0 .4em; }
+.prose a { border-bottom: 1px solid var(--red); }
+.prose a:hover { color: var(--red); }
+.prose strong { color: var(--text); }
+.prose blockquote { border-left: 2px solid var(--red); padding-left: 16px; color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 1.3em; }
+.prose th, .prose td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 700; color: var(--text); }
+
+.tags { margin-top: 48px; font-size: 13px; color: var(--muted); }
+.tags a:hover { color: var(--red); }
+
+/* Pied de page : marge basse généreuse */
+body > footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 160px;
+  padding: 32px 0 96px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+body > footer a:hover { color: var(--red); }
+
+@media (max-width: 560px) {
+  body { padding: 0 20px; }
+  body > header { padding: 28px 0; }
+  .logo { font-size: 16px; }
+  nav { gap: 14px; font-size: 13px; }
+  .intro { padding: 72px 0 64px; }
+  ol.posts li a { gap: 14px; flex-wrap: wrap; }
+  ol.posts .t { flex-basis: calc(100% - 38px); }
+  ol.posts .c { margin-left: 38px; }
+  body > footer { flex-direction: column; }
+  .prose table { display: block; overflow-x: auto; }
+}

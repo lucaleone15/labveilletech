@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="intro">
+  <h1 class="big">Ma veille sur <b>l'IA</b> au service de <b>l'humain</b><span class="dot">.</span></h1>
+  {{ with .Content }}<div class="intro-text">{{ . }}</div>{{ end }}
+</section>
+<p class="label">Articles</p>
+{{ partial "post_list.html" (where .Site.RegularPages "Section" "posts").ByWeight }}
+{{ end }}
