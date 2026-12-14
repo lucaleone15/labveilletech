@@ -1,0 +1,17 @@
+{{- /* Hero de l'accueil : carte en dégradé bordeaux → rouge, avec grain.
+       Les mots en **gras** du titre (hugo.toml) ressortent en blanc, le reste est atténué. */ -}}
+{{- with site.Params.homeInfoParams }}
+<section class="hero" aria-label="Présentation">
+  <div class="hero-card">
+    <h1 class="hero-title">{{ .Title | markdownify }}</h1>
+    <div class="hero-bottom">
+      <div class="hero-text">{{ .Content | markdownify }}</div>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-main" href="#articles">Voir les articles</a>
+        <a class="hero-btn hero-btn-ghost" href="{{ "about/" | relURL }}">En savoir plus sur moi</a>
+      </div>
+    </div>
+  </div>
+</section>
+<span id="articles"></span>
+{{- end -}}
