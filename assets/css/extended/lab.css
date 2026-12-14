@@ -149,3 +149,7 @@ body { -webkit-font-smoothing: antialiased; }
 .post-title::after { content: none; }
 #menu { scrollbar-width: none; }
 #menu::-webkit-scrollbar { display: none; }
+
+.home-info .entry-content p + p { margin-top: 14px; }
+.home-info .entry-content strong { color: var(--primary); }
+.home-info .entry-content a { color: var(--primary); border-bottom: 1px solid var(--red); box-shadow: none; }

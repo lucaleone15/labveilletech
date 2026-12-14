@@ -38,8 +38,10 @@ enableRobotsTXT = true
     text = 'Luca Leone'
 
   [params.homeInfoParams]
-    Title = "Ma veille sur l'IA au service de l'humain."
-    Content = "Comprendre les besoins des gens avant de concevoir. UX/UI, IA, product management. Lab de veille pour le cours M53."
+    Title = "Salut, moi c'est Luca."
+    Content = """J'aime la technologie quand elle répond à un vrai besoin. Plus tard, je me vois product owner ou product manager, proche des utilisateurs.
+
+Ici, c'est mon lab de veille : **l'IA au service de l'humain**. Comprendre les besoins pour concevoir. [En savoir plus sur moi →](about/)"""
 
   [params.search]
     fields = ['title', 'tags', 'summary', 'content']
