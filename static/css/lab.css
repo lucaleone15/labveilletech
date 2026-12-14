@@ -12,7 +12,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  max-width: 760px;
+  max-width: 840px;
   margin: 0 auto;
   padding: 0 24px;
   background: var(--bg);
@@ -205,16 +205,18 @@ ol.posts .empty { padding: 22px 0; color: var(--muted); }
 .prose .card strong { font-size: 18px; }
 .prose .card:hover { border-color: var(--red); color: var(--muted); }
 
-.ikigai { margin: 1.6em 0 0; }
-.ikigai svg { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; color: var(--text); }
-.ikigai .ik-title { font-size: 20px; font-weight: 800; fill: var(--text); }
-.ikigai .ik-zone { font-size: 13px; font-weight: 600; fill: var(--muted); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
-.ikigai .ik-centre { font-size: 26px; font-weight: 800; fill: var(--text); }
-.ik-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.6em; }
+.ikigai { margin: 1.6em -60px 0; }
+.ikigai svg { display: block; width: 100%; height: auto; color: var(--text); }
+.ikigai .ik-title { font-size: 16px; font-weight: 800; fill: var(--text); }
+.ikigai .ik-item { font-size: 14.5px; fill: var(--body); }
+.ikigai .ik-zone { font-size: 11px; font-weight: 700; fill: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.ikigai .ik-centre { font-size: 22px; font-weight: 800; fill: var(--text); }
+.ikigai .ik-centre-txt { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+.ikigai .ik-verbs { font-size: 11.5px; fill: var(--muted); }
+.ik-grid { display: none; grid-template-columns: 1fr; gap: 12px; margin-top: 1.6em; }
 .ik-grid div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: #f7f7f9; border-radius: 16px; font-size: 15px; line-height: 1.55; color: var(--body); }
 .ik-grid strong { font-size: 15px; }
 .sommaire + h2 { border-top: 0; padding-top: 0; }
-.ikigai figcaption { margin-top: 16px; text-align: center; font-size: 16px; color: var(--muted); }
 
 .tags { margin-top: 48px; font-size: 13px; color: var(--muted); }
 .tags a:hover { color: var(--red); }
@@ -260,5 +262,7 @@ body > footer a:hover { color: var(--red); }
   .prose tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .prose td { border: 0; padding: 2px 0; }
   .prose td:first-child { white-space: normal; }
-  .cards, .ik-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .ik-grid { display: grid; }
+  .ikigai { margin: 1.4em -20px 0; }
 }
