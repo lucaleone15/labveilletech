@@ -1,0 +1,7 @@
+{{- /* Sommaire épuré : simple liste des intertitres (niveau 2), sans boîte repliable. */ -}}
+{{- with .TableOfContents }}{{ if findRE "<li>" . }}
+<nav class="toc" aria-label="Sommaire">
+  <p class="toc-label">Sur cette page</p>
+  {{ . }}
+</nav>
+{{- end }}{{ end }}

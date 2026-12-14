@@ -1,0 +1,40 @@
+{{- define "main" }}
+{{- /* Article façon page Notion : titre, propriétés, sommaire, contenu. Basé sur le single.html de PaperMod. */}}
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- $summary := .Description | default (cond (eq .Section "posts") .RawSummary "") }}
+    {{- with $summary }}<p class="post-description">{{ . | plainify }}</p>{{ end }}
+    {{- if not (.Param "hideMeta") }}
+    <dl class="props">
+      {{- if not .Date.IsZero }}
+      <div><dt>Date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></dd></div>
+      {{- end }}
+      <div><dt>Lecture</dt><dd>{{ .ReadingTime }} min</dd></div>
+      {{- with .GetTerms "categories" }}
+      <div><dt>Catégorie</dt><dd>{{ range . }}<a class="pill pill-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd></div>
+      {{- end }}
+      {{- with .GetTerms "tags" }}
+      <div><dt>Tags</dt><dd>{{ range . }}<a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd></div>
+      {{- end }}
+      {{- with .Params.source_url }}
+      <div><dt>Source</dt><dd><a class="src" href="{{ . }}">{{ (urls.Parse .).Host | strings.TrimPrefix "www." }} ↗</a></dd></div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </header>
+
+  {{- if (.Param "ShowToc") }}{{ partial "toc.html" . }}{{ end }}
+
+  {{- if .Content }}
+  <div class="post-content md-content">
+    {{- partial "anchored_headings.html" .Content -}}
+  </div>
+  {{- end }}
+
+  <footer class="post-footer">
+    {{- if (.Param "ShowPostNavLinks") }}{{ partial "post_nav_links.html" . }}{{ end }}
+  </footer>
+</article>
+{{- end }}
