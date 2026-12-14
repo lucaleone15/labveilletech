@@ -266,3 +266,30 @@ body > footer a:hover { color: var(--red); }
   .ik-grid { display: grid; }
   .ikigai { margin: 1.4em -20px 0; }
 }
+
+/* Recherche, filtres et tri (page Articles) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.finder { margin-bottom: 28px; }
+.search input {
+  width: 100%;
+  font: inherit; font-size: 16px; color: var(--text);
+  padding: 14px 18px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; outline: none;
+}
+.search input:focus { border-color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip {
+  font: inherit; font-size: 14px; color: var(--muted);
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; cursor: pointer;
+}
+.chip:hover { color: var(--text); border-color: var(--text); }
+.chip.on { background: var(--text); border-color: var(--text); color: #fff; }
+.chip.small { font-size: 12.5px; padding: 5px 11px; }
+.tags-chips { margin-top: 10px; }
+.finder-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; font-size: 13px; color: var(--muted); }
+.sort select { font: inherit; color: var(--text); border: 0; border-bottom: 1px solid var(--line); background: none; padding: 2px 4px; margin-left: 6px; cursor: pointer; }
+.empty-msg { padding: 28px 0; color: var(--muted); }
+.linkish { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--red); cursor: pointer; padding: 0; }
+ol.posts li[hidden] { display: none; }
