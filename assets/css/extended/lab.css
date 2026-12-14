@@ -15,6 +15,8 @@
   --soft: #f5f5f7;
   --hover: #ededf0;
   --red: #C50E36;
+  --hover-strong: #e3e3e8;
+  --border-strong: #dadadf;
 }
 body, button, input, select, textarea { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 body { -webkit-font-smoothing: antialiased; color: var(--content); }
@@ -47,7 +49,7 @@ html { scroll-behavior: smooth; }
 }
 .home-info .entry-content p.scroll a {
   display: inline-block; padding: 8px 16px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: #fff;
+  border: 1px solid var(--border); background: var(--theme);
   font-size: 14px; font-weight: 500; color: var(--primary); text-decoration: none;
   transition: background .15s;
 }
@@ -92,7 +94,7 @@ html { scroll-behavior: smooth; }
 .props dt { color: var(--secondary); }
 .props dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; color: var(--primary); }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--hover); color: var(--content); font-size: 13px; line-height: 22px; }
-.pill:hover { background: #e3e3e8; }
+.pill:hover { background: var(--hover-strong); }
 .pill-cat { background: rgba(197,14,54,.08); color: var(--red); }
 .pill-cat:hover { background: rgba(197,14,54,.14); }
 .props .src { color: var(--primary); text-decoration: underline; text-decoration-color: var(--tertiary); text-underline-offset: 3px; }
@@ -141,7 +143,7 @@ html { scroll-behavior: smooth; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 20px; }
 .post-content a.card {
   display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; text-decoration: none;
-  border: 1px solid var(--border); border-radius: var(--radius); background: #fff;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--theme);
   font-size: 14px; line-height: 1.5; color: var(--secondary); transition: background .15s;
 }
 .post-content a.card strong { font-size: 15.5px; color: var(--primary); }
@@ -162,10 +164,10 @@ html { scroll-behavior: smooth; }
 
 /* Taxonomies et recherche */
 .terms-tags a { border-radius: 4px; background: var(--hover); border: 0; font-weight: 500; color: var(--content); }
-.terms-tags a:hover { background: #e3e3e8; }
+.terms-tags a:hover { background: var(--hover-strong); }
 .terms-tags sup { color: var(--secondary); }
 #searchbox input { border-radius: var(--radius); padding: 10px 14px; font-size: 15px; border: 1px solid var(--border); background: var(--soft); }
-#searchbox input:focus { border-color: var(--secondary); background: #fff; }
+#searchbox input:focus { border-color: var(--secondary); background: var(--theme); }
 #searchResults li { border-radius: var(--radius); }
 .focus { box-shadow: none; }
 
@@ -216,9 +218,9 @@ html { scroll-behavior: smooth; }
 .paginav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 48px; background: none; border: 0; border-radius: 0; }
 .paginav a {
   width: auto; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px;
-  border: 1px solid var(--border); border-radius: var(--radius); background: #fff; transition: background .15s, border-color .15s;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--theme); transition: background .15s, border-color .15s;
 }
-.paginav a:hover { background: var(--soft); border-color: #dadadf; }
+.paginav a:hover { background: var(--soft); border-color: var(--border-strong); }
 .paginav .next { grid-column: 2; text-align: right; }
 .paginav .title { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--secondary); }
 .paginav .name { font-size: 14px; font-weight: 600; color: var(--primary); line-height: 1.4; }
@@ -227,7 +229,7 @@ html { scroll-behavior: smooth; }
 .searchResults li svg { width: 14px; height: 14px; color: var(--secondary); opacity: 0; transition: opacity .15s; }
 .searchResults li:hover svg, .searchResults li:focus-within svg { opacity: 1; }
 
-.top-link { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; color: var(--secondary); }
+.top-link { background: var(--theme); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; color: var(--secondary); }
 .top-link:hover { background: var(--soft); color: var(--primary); }
 
 .home-info .entry-content p.scroll a { border-color: #dadadf; padding: 7px 14px; font-size: 13.5px; }
@@ -261,14 +263,14 @@ html { scroll-behavior: smooth; }
 #menu { align-items: center; column-gap: 2px; }
 #menu li a { line-height: 30px; padding: 0 12px; border-radius: 999px; transition: background .15s, color .15s; }
 #menu li a:hover { color: var(--primary); }
-#menu .active { background: var(--primary); color: #fff; font-weight: 600; }
+#menu .active { background: var(--primary); color: var(--theme); font-weight: 600; }
 #menu .active:hover { background: var(--red); color: #fff; }
 #menu .active::after { content: none; }
 @media (max-width: 600px) { #menu li a { padding: 0 9px; line-height: 28px; } }
 /* La classe .active est posée sur le <span> du lien : c'est lui qui devient la pilule */
 #menu li a { padding: 0; border-radius: 0; line-height: normal; display: inline-flex; align-items: center; }
 #menu li a > span { display: inline-block; padding: 0 12px; line-height: 30px; border-radius: 999px; transition: background .15s, color .15s; }
-#menu li a > span.active { background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; }
+#menu li a > span.active { background: var(--primary); color: var(--theme); font-weight: 600; text-decoration: none; }
 #menu li a:hover > span.active { background: var(--red); }
 @media (max-width: 600px) { #menu li a > span { padding: 0 9px; line-height: 28px; } }
 @media (max-width: 600px) { #menu { column-gap: 0; } #menu li a > span { padding: 0 7px; font-size: 13.5px; } }
@@ -285,7 +287,7 @@ html { scroll-behavior: smooth; }
 /* Ikigai : titres et texte plus posés, légende sous le schéma */
 .ikigai .ik-title { font-size: 15px; font-weight: 700; }
 .ikigai .ik-item { font-size: 13.5px; fill: var(--secondary); }
-.ikigai .ik-zone { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; fill: #9a9aa3; }
+.ikigai .ik-zone { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; fill: var(--secondary); }
 .ikigai .ik-centre { font-size: 21px; }
 .ikigai .ik-centre-txt { font-size: 13.5px; font-weight: 600; }
 .ikigai figcaption { text-align: center; font-size: 13px; color: var(--secondary); margin-top: 4px; }
@@ -335,3 +337,32 @@ html { scroll-behavior: smooth; }
 .home-info .entry-content p.scroll a:hover { background: #fff; color: #8e0f2e; transform: translateY(-1px); }
 .home-info + .post-entry, .home-info ~ .post-entry:first-of-type { margin-top: 40px; }
 @media (max-width: 600px) { .home-info { --hero-w: calc(100vw - 16px); margin-top: 8px; padding-left: 18px; padding-right: 18px; border-radius: 22px; } }
+
+/* Mode foncé : mêmes règles, couleurs inversées, accent rouge un peu éclairci */
+:root[data-theme="dark"] {
+  --theme: #0e0e10;
+  --entry: #0e0e10;
+  --primary: #ededf0;
+  --secondary: #9898a2;
+  --tertiary: #2c2c31;
+  --content: #cfcfd4;
+  --border: #232327;
+  --code-bg: #17171a;
+  --soft: #17171a;
+  --hover: #202024;
+  --hover-strong: #2a2a2f;
+  --border-strong: #34343a;
+  --red: #ff4d6d;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .list { background: var(--theme); }
+:root[data-theme="dark"] .pill-cat { background: rgba(255,77,109,.14); }
+:root[data-theme="dark"] .ikigai circle[fill="currentColor"] { fill-opacity: .05; }
+:root[data-theme="dark"] .home-info { box-shadow: 0 0 0 1px rgba(255,255,255,.04); }
+
+/* Bouton clair/foncé de PaperMod, discret à côté du logo */
+.logo-switches { margin-left: 6px; }
+#theme-toggle { padding: 4px; border-radius: 999px; color: var(--secondary); display: inline-flex; }
+#theme-toggle:hover { color: var(--primary); background: var(--hover); }
+#theme-toggle svg { width: 16px; height: 16px; }
+.ik-hole { fill: var(--theme); }
