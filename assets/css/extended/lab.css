@@ -34,17 +34,37 @@ body { -webkit-font-smoothing: antialiased; color: var(--content); }
 .header-nav { line-height: 54px; }
 
 /* Accueil */
-
+.home-info {
+  position: relative; margin: 0;
+  min-height: calc(100vh - 55px); min-height: calc(100svh - 55px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 48px 0 112px;
+}
 html { scroll-behavior: smooth; }
-
+.home-info .entry-content p.scroll {
+  position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; text-align: center;
+  scroll-margin-top: 0;
+}
+.home-info .entry-content p.scroll a {
+  display: inline-block; padding: 8px 16px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: #fff;
+  font-size: 14px; font-weight: 500; color: var(--primary); text-decoration: none;
+  transition: background .15s;
+}
+.home-info .entry-content p.scroll a:hover { background: var(--soft); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.home-info .entry-header h1 { font-size: clamp(36px, 6vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--primary); }
+.home-info .entry-content { font-size: 17px; line-height: 1.7; color: var(--content); margin-top: 16px; }
+.home-info .entry-content p + p { margin-top: 12px; }
+.home-info .entry-content strong { color: var(--primary); }
+.home-info .entry-content a { color: var(--primary); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; box-shadow: none; }
 
 /* Listes d'articles : lignes comme une base Notion */
 .post-entry {
   background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
   padding: 18px 12px; margin: 0; box-shadow: none; transition: background .15s;
 }
-
+.home-info + .post-entry { border-top: 1px solid var(--border); }
 .post-entry:hover { background: var(--soft); transform: none; }
 .post-entry:active { transform: none; }
 .entry-header h2 { font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--primary); }
@@ -153,8 +173,22 @@ html { scroll-behavior: smooth; }
 .footer { color: var(--secondary); font-size: 12.5px; }
 .footer a { color: var(--secondary); }
 
-@media (max-width: 600px) { .header-nav { padding: 0 12px; } #menu li a { padding: 0 7px; font-size: 13.5px; } #menu li a { padding: 0 5px; } .post-entry { padding: 16px 6px; } .props > div { grid-template-columns: 92px 1fr; } .cards { grid-template-columns: 1fr; } .ikigai { margin: 12px -12px 0; } .ik-grid { display: grid; } .post-content table thead { display: none; } .post-content table:not(.highlighttable, .highlight table, .gist .highlight),
-  .post-content table tbody, .post-content table tr, .post-content table td { display: block; width: 100%; } .post-content table tr { padding: 10px 0; border-bottom: 1px solid var(--border); } .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td { border: 0; padding: 2px 0; } }
+@media (max-width: 600px) {
+  .header-nav { padding: 0 12px; }
+  #menu li a { padding: 0 7px; font-size: 13.5px; }
+  .home-info { padding: 32px 0 96px; min-height: calc(100vh - 96px); min-height: calc(100svh - 96px); }
+  #menu li a { padding: 0 5px; }
+  .post-entry { padding: 16px 6px; }
+  .props > div { grid-template-columns: 92px 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .ikigai { margin: 12px -12px 0; }
+  .ik-grid { display: grid; }
+  .post-content table thead { display: none; }
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight),
+  .post-content table tbody, .post-content table tr, .post-content table td { display: block; width: 100%; }
+  .post-content table tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td { border: 0; padding: 2px 0; }
+}
 
 /* Pages Catégories et Tags : lignes façon base Notion */
 .terms-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
@@ -196,10 +230,22 @@ html { scroll-behavior: smooth; }
 .top-link { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; color: var(--secondary); }
 .top-link:hover { background: var(--soft); color: var(--primary); }
 
+.home-info .entry-content p.scroll a { border-color: #dadadf; padding: 7px 14px; font-size: 13.5px; }
+.home-info .entry-content p.scroll a:hover { border-color: #c8c8cf; }
 .toc li a, .toc li a:hover { box-shadow: none; text-decoration: none; }
 .footer a { text-decoration: none; box-shadow: none; border: 0; } .footer a:hover { color: var(--primary); }
 
 /* Bouton « Voir les articles » : plein, sobre */
+.home-info .entry-content p.scroll a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border: 0; border-radius: 999px;
+  background: var(--primary); color: #fff;
+  font-size: 14px; font-weight: 600; letter-spacing: -.005em;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  transition: background .15s, transform .15s;
+}
+.home-info .entry-content p.scroll a:hover { background: var(--red); border: 0; color: #fff; }
+.home-info .entry-content p.scroll a:active { transform: scale(.98); }
 
 /* Menu : pas de fond, juste la couleur ; un petit trait rouge sous la page active */
 #menu li a { position: relative; background: none; padding: 0 8px; }
@@ -246,62 +292,46 @@ html { scroll-behavior: smooth; }
 .post-content .ikigai figcaption { font-weight: 500; color: var(--secondary); margin: 0 0 8px; }
 
 /* Hero aligné sur la largeur de la barre de navigation */
-
-/* Hero centré */
-
-/* Bloc centré dans la page, texte aligné à gauche */
-
-/* Bouton du hero remonté */
-
-
-/* Hero : carte en dégradé, inspirée de mon portfolio */
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.hero {
-  width: calc(100vw - 24px); margin: 12px 0 0 calc(50% - 50vw + 12px);
+.home-info {
+  --hero-w: min(var(--nav-width), calc(100vw - 2 * var(--gap)));
+  width: var(--hero-w);
+  margin-left: calc(50% - var(--hero-w) / 2);
 }
-.hero-card {
-  position: relative; overflow: hidden; isolation: isolate;
+.home-info .entry-header h1 { font-size: clamp(40px, 7vw, 72px); }
+.home-info .entry-content { font-size: 19px; max-width: 760px; }
+@media (max-width: 600px) { .home-info { --hero-w: calc(100vw - 32px); } .home-info .entry-content { font-size: 17px; } }
+/* Hero centré */
+.home-info { text-align: center; align-items: center; }
+.home-info .entry-content { margin-left: auto; margin-right: auto; max-width: 680px; }
+/* Bloc centré dans la page, texte aligné à gauche */
+.home-info { text-align: left; align-items: center; }
+.home-info .entry-header, .home-info .entry-content { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+.home-info .entry-content p.scroll { text-align: center; }
+/* Bouton du hero remonté */
+.home-info { padding-bottom: 150px; }
+.home-info .entry-content p.scroll { bottom: 72px; }
+@media (max-width: 600px) { .home-info { padding-bottom: 130px; } .home-info .entry-content p.scroll { bottom: 56px; } }
+
+/* Fond du hero : carte en dégradé bordeaux → rouge avec grain, inspirée de mon portfolio */
+.home-info {
+  --hero-w: calc(100vw - 24px);
+  margin-top: 12px; padding-left: 24px; padding-right: 24px;
   min-height: calc(100vh - 80px); min-height: calc(100svh - 80px);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
-  padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 56px) clamp(28px, 3.5vw, 44px);
-  border-radius: 28px; color: #fff;
+  border-radius: 28px; overflow: hidden; isolation: isolate; color: #fff;
   background:
     radial-gradient(120% 80% at 85% 110%, rgba(240,70,105,.55), transparent 60%),
     radial-gradient(90% 70% at 0% 0%, rgba(45,2,14,.95), transparent 65%),
     linear-gradient(172deg, #3d0513 0%, #7d0b28 28%, #b10e33 55%, #d4234a 80%, #e2365b 100%);
 }
-.hero-card::after {
+.home-info::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.hero-title {
-  margin: 0; max-width: 15ch;
-  font-size: clamp(44px, 8.2vw, 118px); line-height: .98; font-weight: 800; letter-spacing: -.045em;
-  color: rgba(255,255,255,.62);
-}
-.hero-title strong { color: #fff; font-weight: 800; }
-.hero-bottom {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
-  padding-top: 28px; border-top: 1px solid rgba(255,255,255,.22);
-}
-.hero-text { max-width: 560px; font-size: 16.5px; line-height: 1.6; color: rgba(255,255,255,.88); }
-.hero-text p { margin: 0; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: -.005em;
-  transition: transform .15s, background .15s, box-shadow .15s;
-}
-.hero-btn-main { background: #fff; color: #8e0f2e; box-shadow: 0 10px 30px rgba(60,0,15,.25); }
-.hero-btn-main:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(60,0,15,.32); }
-.hero-btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.45); }
-.hero-btn-ghost:hover { background: rgba(255,255,255,.1); }
-.hero-btn:active { transform: scale(.98); }
-#articles { display: block; scroll-margin-top: 16px; height: 48px; }
-.post-entry:first-of-type { border-top: 1px solid var(--border); }
-@media (max-width: 600px) {
-  .hero { width: calc(100vw - 16px); margin: 8px 0 0 calc(50% - 50vw + 8px); }
-  .hero-card { border-radius: 22px; min-height: calc(100svh - 110px); }
-  .hero-actions, .hero-btn { width: 100%; }
-}
+.home-info .entry-header h1 { color: #fff; }
+.home-info .entry-content { color: rgba(255,255,255,.86); }
+.home-info .entry-content strong { color: #fff; }
+.home-info .entry-content a { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+.home-info .entry-content p.scroll a { background: #fff; color: #8e0f2e; box-shadow: 0 10px 30px rgba(60,0,15,.25); }
+.home-info .entry-content p.scroll a:hover { background: #fff; color: #8e0f2e; transform: translateY(-1px); }
+.home-info + .post-entry, .home-info ~ .post-entry:first-of-type { margin-top: 40px; }
+@media (max-width: 600px) { .home-info { --hero-w: calc(100vw - 16px); margin-top: 8px; padding-left: 18px; padding-right: 18px; border-radius: 22px; } }
