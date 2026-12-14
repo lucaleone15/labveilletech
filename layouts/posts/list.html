@@ -2,7 +2,7 @@
 {{- define "main" }}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
-  <p class="post-description">Tous mes articles de veille. Cherche un mot ou filtre par catégorie et par tag.</p>
+  <p class="post-description">Tous mes articles de veille. Cherche un mot, filtre et trie comme tu veux.</p>
 </header>
 
 <div class="finder">
@@ -19,7 +19,21 @@
     {{- end }}
   </div>
 
-  <div class="finder-row" role="group" aria-label="Tags">
+  <div class="finder-row" role="group" aria-label="Type d'article">
+    <span class="finder-label">Type</span>
+    <button type="button" class="chip is-on" data-type="">Tous</button>
+    <button type="button" class="chip" data-type="signal">Signaux</button>
+    <button type="button" class="chip" data-type="methode">Méthode</button>
+  </div>
+
+  <div class="finder-row" role="group" aria-label="Durée de lecture">
+    <span class="finder-label">Lecture</span>
+    <button type="button" class="chip is-on" data-len="">Toutes</button>
+    <button type="button" class="chip" data-len="short">2 min ou moins</button>
+    <button type="button" class="chip" data-len="long">3 min et plus</button>
+  </div>
+
+  <div class="finder-row" role="group" aria-label="Tags (plusieurs choix possibles)">
     <span class="finder-label">Tags</span>
     {{- range site.Taxonomies.tags.Alphabetical }}
     <button type="button" class="chip chip-tag" data-tag="{{ .Page.Title | lower }}">{{ .Page.Title }}</button>
@@ -27,47 +41,88 @@
   </div>
 </div>
 
-<p class="finder-count" id="finder-count" aria-live="polite"></p>
+<div class="finder-bar">
+  <p class="finder-count" id="finder-count" aria-live="polite"></p>
+  <button type="button" class="finder-clear" id="finder-clear" hidden>Effacer les filtres</button>
+  <label class="finder-sort">Trier
+    <select id="finder-sort">
+      <option value="reco">Recommandé</option>
+      <option value="title">Titre A → Z</option>
+      <option value="short">Lecture courte d'abord</option>
+      <option value="long">Lecture longue d'abord</option>
+    </select>
+  </label>
+</div>
 
 <div id="finder-list">
-{{- range .RegularPages }}
+{{- range $i, $p := .RegularPages }}{{ with $p }}
   {{- $cats := apply (.Params.categories | default slice) "lower" "." }}
   {{- $tags := apply (.Params.tags | default slice) "lower" "." }}
-  <article class="post-entry" data-cats="{{ delimit $cats "|" }}" data-tags="{{ delimit $tags "|" }}"
+  <article class="post-entry" data-i="{{ $i }}" data-title="{{ .Title | plainify | lower }}" data-min="{{ .ReadingTime }}" data-type="{{ if .Params.source_url }}signal{{ else }}methode{{ end }}" data-cats="{{ delimit $cats "|" }}" data-tags="{{ delimit $tags "|" }}"
     data-text="{{ printf "%s %s %s %s" .Title (.Summary | plainify) (delimit $cats " ") (delimit $tags " ") | lower }}">
     <header class="entry-header"><h2>{{ .Title }}</h2></header>
     <div class="entry-content"><p>{{ .Summary | plainify | htmlUnescape }}</p></div>
     <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
     <a class="entry-link" aria-label="Lire {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
   </article>
-{{- end }}
+{{- end }}{{ end }}
 </div>
 <p class="finder-empty" id="finder-empty" hidden>Aucun article ne correspond. <button type="button" id="finder-reset">Tout afficher</button></p>
 
 <script>
 (function () {
-  var q = document.getElementById('finder-q'), items = [].slice.call(document.querySelectorAll('#finder-list .post-entry'));
+  var list = document.getElementById('finder-list'), q = document.getElementById('finder-q');
+  var items = [].slice.call(list.querySelectorAll('.post-entry'));
   var count = document.getElementById('finder-count'), empty = document.getElementById('finder-empty');
-  var state = { cat: '', tag: '' };
-  var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  var clear = document.getElementById('finder-clear'), sort = document.getElementById('finder-sort');
+  var state;
+  function reset() { state = { cat: '', type: '', len: '', tags: [] }; q.value = ''; }
+  var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  var sorters = {
+    reco: function (a, b) { return a.dataset.i - b.dataset.i; },
+    title: function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, 'fr'); },
+    short: function (a, b) { return a.dataset.min - b.dataset.min || a.dataset.i - b.dataset.i; },
+    long: function (a, b) { return b.dataset.min - a.dataset.min || a.dataset.i - b.dataset.i; }
+  };
   function render() {
     var words = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
+    items.slice().sort(sorters[sort.value]).forEach(function (el) { list.appendChild(el); });
     items.forEach(function (el) {
+      var tags = el.dataset.tags.split('|'), min = +el.dataset.min;
       var ok = (!state.cat || el.dataset.cats.split('|').indexOf(state.cat) > -1)
-        && (!state.tag || el.dataset.tags.split('|').indexOf(state.tag) > -1)
+        && (!state.type || el.dataset.type === state.type)
+        && (!state.len || (state.len === 'short' ? min <= 2 : min >= 3))
+        && state.tags.every(function (t) { return tags.indexOf(t) > -1; })
         && words.every(function (w) { return norm(el.dataset.text).indexOf(w) > -1; });
       el.hidden = !ok; if (ok) n++;
     });
     count.textContent = n + (n > 1 ? ' articles' : ' article');
     empty.hidden = n > 0;
-    document.querySelectorAll('[data-cat]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.cat === state.cat); });
-    document.querySelectorAll('[data-tag]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tag === state.tag); });
+    clear.hidden = !(q.value || state.cat || state.type || state.len || state.tags.length);
+    ['cat', 'type', 'len'].forEach(function (k) {
+      document.querySelectorAll('[data-' + k + ']').forEach(function (b) { b.classList.toggle('is-on', b.dataset[k] === state[k]); });
+    });
+    document.querySelectorAll('[data-tag]').forEach(function (b) {
+      var on = state.tags.indexOf(b.dataset.tag) > -1;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+    });
   }
-  document.querySelectorAll('[data-cat]').forEach(function (b) { b.addEventListener('click', function () { state.cat = b.dataset.cat; render(); }); });
-  document.querySelectorAll('[data-tag]').forEach(function (b) { b.addEventListener('click', function () { state.tag = state.tag === b.dataset.tag ? '' : b.dataset.tag; render(); }); });
+  ['cat', 'type', 'len'].forEach(function (k) {
+    document.querySelectorAll('[data-' + k + ']').forEach(function (b) {
+      b.addEventListener('click', function () { state[k] = b.dataset[k]; render(); });
+    });
+  });
+  document.querySelectorAll('[data-tag]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = state.tags.indexOf(b.dataset.tag);
+      if (i > -1) state.tags.splice(i, 1); else state.tags.push(b.dataset.tag);
+      render();
+    });
+  });
   q.addEventListener('input', render);
-  document.getElementById('finder-reset').addEventListener('click', function () { q.value = ''; state = { cat: '', tag: '' }; render(); });
-  render();
+  sort.addEventListener('change', render);
+  [clear, document.getElementById('finder-reset')].forEach(function (b) { b.addEventListener('click', function () { reset(); render(); }); });
+  reset(); render();
 })();
 </script>
 {{- end }}
