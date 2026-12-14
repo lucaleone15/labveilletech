@@ -373,3 +373,10 @@ html { scroll-behavior: smooth; }
   width: 30px; height: 30px; min-height: 0; padding: 0; align-self: center;
   display: inline-grid; place-items: center; border-radius: 50%; line-height: 1;
 }
+
+/* Liste d'articles : pas de traits, juste de l'espace, fond gris arrondi au survol (comme Notion) */
+.post-entry, .home-info + .post-entry, .post-entry:first-of-type {
+  border: 0; border-radius: 12px; padding: 16px 18px; margin: 0 -18px 4px;
+}
+.post-entry:hover { background: var(--soft); }
+@media (max-width: 600px) { .post-entry, .home-info + .post-entry { padding: 14px 12px; margin: 0 -12px 4px; } }
