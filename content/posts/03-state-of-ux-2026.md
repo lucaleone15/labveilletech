@@ -6,6 +6,9 @@ categories: ["Management"]
 tags: ["AI product management", "recherche utilisateur", "centré sur l'humain"]
 source_url: "https://www.nngroup.com/articles/state-of-ux-2026/"
 summary: "Le bilan annuel de NN/g : l'interface coûte moins cher à produire, l'IA s'intercale entre l'utilisateur et l'écran, et la valeur de l'UX se déplace."
+cover:
+  word: "UX 2026"
+  motif: "couches"
 ---
 
 ## Le fait

@@ -1,11 +1,1 @@
-{{/* Les 4 sous-domaines (catégories), en grille de cartes liées à leur page. */}}
-<div class="cards">
-{{- range slice
-  (dict "n" "Technique" "d" "Outils IA de design, prototypage IA, agents IA, automatisation.")
-  (dict "n" "Expertise" "d" "UX des IA, comprendre les besoins, confiance, accessibilité.")
-  (dict "n" "Management" "d" "Product management, gestion de projet, stratégie digitale, AI Act et données.")
-  (dict "n" "Communication" "d" "Vulgarisation, formation, écoute et empathie, contenu génératif.") }}
-  {{- $p := site.GetPage (printf "/categories/%s" (lower .n)) }}
-  <a class="card" href="{{ with $p }}{{ .RelPermalink }}{{ else }}{{ "categories/" | relURL }}{{ end }}"><strong>{{ .n }}<span class="dot">.</span></strong><span>{{ .d }}</span></a>
-{{- end }}
-</div>
+{{ partial "domaines.html" . }}

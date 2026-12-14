@@ -1,8 +1,38 @@
 {{ define "main" }}
-<section class="intro">
-  <h1 class="big">Ma veille sur <b>l'IA</b> au service de <b>l'humain</b><span class="dot">.</span></h1>
+{{- $posts := (where .Site.RegularPages "Section" "posts").ByWeight }}
+{{- $signals := where $posts "Params.source_url" "!=" nil }}
+<section class="hero">
+  <svg class="hero-rings" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="190" r="170"/><circle cx="190" cy="300" r="170"/>
+    <circle cx="410" cy="300" r="170"/><circle cx="300" cy="410" r="170"/>
+  </svg>
+  <p class="kicker">Lab de veille · M53</p>
+  <h1 class="big">Ma veille sur <b>l'IA</b> au service de <b class="u">l'humain</b><span class="dot pulse">.</span></h1>
   {{ with .Content }}<div class="intro-text">{{ . }}</div>{{ end }}
+  <p class="stats">
+    <span><b>{{ len $posts }}</b> articles</span>
+    <span><b>{{ len $signals }}</b> signaux analysés</span>
+    <span><b>{{ len .Site.Taxonomies.categories }}</b> sous-domaines</span>
+  </p>
 </section>
-<p class="label">Articles</p>
-{{ partial "post_list.html" (where .Site.RegularPages "Section" "posts").ByWeight }}
+
+{{- with index $signals 0 }}
+<p class="label">À la une</p>
+<a class="feature" href="{{ .RelPermalink }}">
+  <div class="feature-img">{{ partial "cover.html" . }}</div>
+  <div class="feature-txt">
+    <span class="c">{{ with .GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+    <h2>{{ .Title }}</h2>
+    <p>{{ .RawSummary | plainify }}</p>
+    <span class="more">Lire l'article →</span>
+  </div>
+</a>
+{{- end }}
+
+<p class="label">Tous les articles</p>
+{{ partial "post_list.html" $posts }}
+
+<p class="label section-gap">Quatre sous-domaines</p>
+<div class="prose home-domaines">{{ partial "domaines.html" . }}</div>
+<p class="about-link"><a href="{{ "about/" | relURL }}">Mon Ikigai, mon classement et comment ce site est fait →</a></p>
 {{ end }}

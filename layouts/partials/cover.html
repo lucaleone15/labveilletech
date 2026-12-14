@@ -1,0 +1,57 @@
+{{/*
+  Couverture d'article dessinée en SVG (pas d'image externe, pas de droits).
+  Reçoit une page. Lit .Params.cover.word (texte) et .Params.cover.motif :
+  dispersion | couches | verre | bulles | ondes.
+*/}}
+{{- $page := . }}{{ $thumb := false }}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $thumb = .thumb }}{{ end }}
+{{- $c := $page.Params.cover | default dict }}
+{{- $motif := $c.motif | default "ondes" }}
+{{- $word := $c.word | default $page.Title }}
+<svg class="cover{{ if $thumb }} cover-thumb{{ end }}" viewBox="{{ if $thumb }}{{ if eq $motif "dispersion" }}250 120 560 420{{ else }}520 90 680 460{{ end }}{{ else }}0 0 1200 630{{ end }}" role="img" aria-label="{{ $word }}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="630" fill="#F4F4F6"/>
+  <g class="cv-motif" fill="none" stroke="#0A0A0C" stroke-opacity="{{ if $thumb }}.35{{ else }}.16{{ end }}" stroke-width="{{ if $thumb }}5{{ else }}2{{ end }}">
+  {{- if eq $motif "dispersion" }}
+    {{/* Beaucoup de réponses humaines dispersées, peu de réponses IA resserrées. */}}
+    {{- range $i, $_ := seq 54 }}
+      {{- $x := add 640 (mod (mul $i 97) 500) }}
+      {{- $y := add 70 (mod (mul $i 61) 480) }}
+      <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ add 4 (mod $i 5) }}" fill="#0A0A0C" fill-opacity=".14" stroke="none"/>
+    {{- end }}
+    {{- range $i, $_ := seq 12 }}
+      {{- $x := add 300 (mod (mul $i 37) 90) }}
+      {{- $y := add 260 (mod (mul $i 23) 100) }}
+      <circle cx="{{ $x }}" cy="{{ $y }}" r="9" fill="#C50E36" stroke="none"/>
+    {{- end }}
+  {{- else if eq $motif "couches" }}
+    {{/* L'interface en dessous, une couche d'IA par-dessus. */}}
+    <rect x="620" y="150" width="440" height="330" rx="28"/>
+    <rect x="660" y="190" width="160" height="18" rx="9" fill="#0A0A0C" fill-opacity=".12" stroke="none"/>
+    <rect x="660" y="230" width="360" height="12" rx="6" fill="#0A0A0C" fill-opacity=".08" stroke="none"/>
+    <rect x="660" y="260" width="300" height="12" rx="6" fill="#0A0A0C" fill-opacity=".08" stroke="none"/>
+    <rect x="560" y="330" width="420" height="150" rx="28" fill="#FFFFFF" stroke="#C50E36" stroke-opacity="1"/>
+    <circle cx="610" cy="405" r="14" fill="#C50E36" stroke="none"/>
+    <rect x="645" y="397" width="280" height="16" rx="8" fill="#0A0A0C" fill-opacity=".12" stroke="none"/>
+  {{- else if eq $motif "verre" }}
+    {{/* Surfaces translucides qui se superposent. */}}
+    <circle cx="780" cy="270" r="170" fill="#0A0A0C" fill-opacity=".05"/>
+    <circle cx="930" cy="360" r="170" fill="#0A0A0C" fill-opacity=".05"/>
+    <rect x="640" y="420" width="420" height="90" rx="45" fill="#FFFFFF" fill-opacity=".7" stroke="#C50E36" stroke-opacity="1"/>
+    <circle cx="690" cy="465" r="12" fill="#C50E36" stroke="none"/>
+  {{- else if eq $motif "bulles" }}
+    {{/* Une conversation : questions et réponses. */}}
+    <rect x="620" y="130" width="300" height="70" rx="35"/>
+    <rect x="760" y="230" width="360" height="110" rx="35" fill="#0A0A0C" fill-opacity=".06"/>
+    <rect x="620" y="370" width="240" height="70" rx="35"/>
+    <rect x="800" y="470" width="320" height="70" rx="35" fill="#0A0A0C" fill-opacity=".06"/>
+    <circle cx="660" cy="405" r="10" fill="#C50E36" stroke="none"/>
+  {{- else }}
+    {{/* Ondes : écouter, capter des signaux. */}}
+    {{- range $i, $_ := seq 7 }}
+      <circle cx="1000" cy="315" r="{{ mul $i 52 }}"/>
+    {{- end }}
+    <circle cx="1000" cy="315" r="12" fill="#C50E36" stroke="none"/>
+  {{- end }}
+  </g>
+  {{ if not $thumb }}<text class="cv-word" x="72" y="560" font-size="96" font-weight="800" letter-spacing="-3" fill="#0A0A0C">{{ $word }}<tspan fill="#C50E36">.</tspan></text>{{ end }}
+</svg>

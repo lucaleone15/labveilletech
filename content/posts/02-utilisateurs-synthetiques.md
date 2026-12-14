@@ -6,6 +6,9 @@ categories: ["Expertise"]
 tags: ["recherche utilisateur", "besoins utilisateurs", "AI UX design"]
 source_url: "https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/"
 summary: "NN/g compare 120 répondants simulés par IA à 604 professionnels réels. L'IA arrive à la même conclusion, mais avec beaucoup moins de nuances."
+cover:
+  word: "50+ vs 12"
+  motif: "dispersion"
 ---
 
 ## Le fait
