@@ -97,7 +97,7 @@ Le cours définit la dette technique comme l'accumulation des risques pris tout 
 | Choix | Type | Pourquoi |
 |---|---|---|
 | Hugo | Inévitable | Un bon choix aujourd'hui, mais rien ne garantit que ce soit encore le meilleur dans quelques années. |
-| Thème copié et mes gabarits | Assumée | Le thème est copié dans le dépôt, pas en sous-module : le site ne dépend de personne pour se construire, mais il ne reçoit plus les mises à jour de Bear Blog. Et j'ai remplacé une partie de ses gabarits. |
+| Thème copié et mes gabarits | Assumée | Le thème est copié dans le dépôt, pas en sous-module : le site ne dépend plus du dépôt de Bear Blog pour se construire, mais il ne reçoit plus les mises à jour de Bear Blog. Et j'ai remplacé une partie de ses gabarits. |
 | Versions figées | Assumée | Hugo 0.172.2 et des actions GitHub en version fixe. Le site reste stable, mais je devrai les mettre à jour à la main. |
 | Script de recherche et de filtre | Assumée | J'ai ajouté un petit script JavaScript à la page Articles. Sans lui, la liste reste complète, mais c'est du code de plus à maintenir. |
 | Hébergement GitHub Pages | Inévitable | Mon site dépend d'une plateforme dont je ne contrôle ni les conditions ni l'avenir. |
