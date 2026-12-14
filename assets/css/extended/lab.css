@@ -256,3 +256,19 @@ html { scroll-behavior: smooth; }
   height: 2px; border-radius: 1px; background: var(--red);
 }
 @media (max-width: 600px) { #menu li a { padding: 0 5px; } #menu .active::after { left: 5px; right: 5px; } }
+
+/* Menu aligné sur le bouton « Voir les articles » : la page active est une pilule pleine */
+#menu { align-items: center; column-gap: 2px; }
+#menu li a { line-height: 30px; padding: 0 12px; border-radius: 999px; transition: background .15s, color .15s; }
+#menu li a:hover { color: var(--primary); }
+#menu .active { background: var(--primary); color: #fff; font-weight: 600; }
+#menu .active:hover { background: var(--red); color: #fff; }
+#menu .active::after { content: none; }
+@media (max-width: 600px) { #menu li a { padding: 0 9px; line-height: 28px; } }
+/* La classe .active est posée sur le <span> du lien : c'est lui qui devient la pilule */
+#menu li a { padding: 0; border-radius: 0; line-height: normal; display: inline-flex; align-items: center; }
+#menu li a > span { display: inline-block; padding: 0 12px; line-height: 30px; border-radius: 999px; transition: background .15s, color .15s; }
+#menu li a > span.active { background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; }
+#menu li a:hover > span.active { background: var(--red); }
+@media (max-width: 600px) { #menu li a > span { padding: 0 9px; line-height: 28px; } }
+@media (max-width: 600px) { #menu { column-gap: 0; } #menu li a > span { padding: 0 7px; font-size: 13.5px; } }
