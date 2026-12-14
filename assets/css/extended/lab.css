@@ -281,3 +281,12 @@ html { scroll-behavior: smooth; }
 }
 .post-content .callout::before { content: none; }
 .post-content .callout { font-size: 20px; line-height: 1.45; font-weight: 700; letter-spacing: -.01em; margin: 4px 0 16px; }
+
+/* Ikigai : titres et texte plus posés, légende sous le schéma */
+.ikigai .ik-title { font-size: 15px; font-weight: 700; }
+.ikigai .ik-item { font-size: 13.5px; fill: var(--secondary); }
+.ikigai .ik-zone { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; fill: #9a9aa3; }
+.ikigai .ik-centre { font-size: 21px; }
+.ikigai .ik-centre-txt { font-size: 13.5px; font-weight: 600; }
+.ikigai figcaption { text-align: center; font-size: 13px; color: var(--secondary); margin-top: 4px; }
+.post-content .ikigai figcaption { font-weight: 500; color: var(--secondary); margin: 0 0 8px; }
