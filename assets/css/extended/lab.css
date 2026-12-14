@@ -290,3 +290,13 @@ html { scroll-behavior: smooth; }
 .ikigai .ik-centre-txt { font-size: 13.5px; font-weight: 600; }
 .ikigai figcaption { text-align: center; font-size: 13px; color: var(--secondary); margin-top: 4px; }
 .post-content .ikigai figcaption { font-weight: 500; color: var(--secondary); margin: 0 0 8px; }
+
+/* Hero aligné sur la largeur de la barre de navigation */
+.home-info {
+  --hero-w: min(var(--nav-width), calc(100vw - 2 * var(--gap)));
+  width: var(--hero-w);
+  margin-left: calc(50% - var(--hero-w) / 2);
+}
+.home-info .entry-header h1 { font-size: clamp(40px, 7vw, 72px); }
+.home-info .entry-content { font-size: 19px; max-width: 760px; }
+@media (max-width: 600px) { .home-info { --hero-w: calc(100vw - 32px); } .home-info .entry-content { font-size: 17px; } }
