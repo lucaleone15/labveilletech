@@ -1,0 +1,151 @@
+/* Ma DA par-dessus PaperMod : blanc, Plus Jakarta Sans, un seul accent rouge. */
+:root {
+  --main-width: 760px;
+  --nav-width: 1000px;
+  --radius: 16px;
+  --theme: #fff;
+  --entry: #fff;
+  --primary: #0A0A0C;
+  --secondary: #6b6b75;
+  --tertiary: rgba(0,0,0,.1);
+  --content: #2a2a30;
+  --border: rgba(0,0,0,.08);
+  --code-bg: #f4f4f6;
+  --red: #C50E36;
+}
+body, button, input, select, textarea { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+body { -webkit-font-smoothing: antialiased; }
+.list { background: var(--theme); }
+::selection { background: rgba(197,14,54,.15); }
+.dot { color: var(--red); }
+
+/* En-tête */
+.nav { padding-top: 12px; }
+.logo a { display: inline-block; padding: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.logo a::after { content: "."; color: var(--red); }
+#menu a { font-size: 15px; color: var(--secondary); }
+#menu a:hover, #menu .active { color: var(--primary); }
+#menu .active { font-weight: 600; text-decoration-color: var(--red); }
+
+/* Accueil */
+.home-info { margin: 72px 0 48px; }
+.home-info .entry-header h1 {
+  font-size: clamp(40px, 7.5vw, 68px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em;
+}
+.home-info .entry-header h1::after { content: none; }
+.home-info .entry-content { font-size: 19px; line-height: 1.6; color: var(--secondary); margin-top: 20px; }
+
+/* Cartes d'articles */
+.post-entry {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 26px 28px; margin-bottom: 14px; box-shadow: none;
+  transition: border-color .2s, transform .2s;
+}
+.post-entry:hover { border-color: var(--red); transform: none; }
+.post-entry:active { transform: none; }
+.entry-header h2 { font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; }
+.entry-content { color: var(--secondary); font-size: 15.5px; line-height: 1.6; }
+.entry-footer { color: var(--secondary); font-size: 13px; }
+
+/* Titres de pages */
+.page-header h1, .post-title {
+  font-size: clamp(34px, 6vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em;
+}
+.page-header h1::after, .post-title::after { content: "."; color: var(--red); }
+.post-description { font-size: 20px; line-height: 1.55; color: var(--secondary); margin-top: 14px; }
+.post-meta, .breadcrumbs { color: var(--secondary); font-size: 13.5px; }
+.post-meta .src { color: var(--primary); border-bottom: 1px solid var(--red); }
+
+/* Taxonomies et recherche */
+.terms-tags a { border-radius: 999px; background: #fff; border: 1px solid var(--border); font-weight: 500; }
+.terms-tags a:hover { border-color: var(--red); background: #fff; }
+.terms-tags sup { color: var(--red); }
+.post-tags a { border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--secondary); }
+.post-tags a:hover { border-color: var(--red); color: var(--primary); background: #fff; }
+#searchbox input {
+  border-radius: 999px; padding: 14px 20px; font-size: 16px;
+  border: 1px solid var(--border); background: #fff;
+}
+#searchbox input:focus { border-color: var(--primary); }
+#searchResults .post-entry { padding: 18px 22px; }
+.focus { box-shadow: none; border-color: var(--red) !important; }
+
+/* Contenu des articles */
+.post-content { font-size: 18px; line-height: 1.8; color: var(--content); }
+.post-content h2 {
+  font-size: 26px; font-weight: 800; letter-spacing: -.02em;
+  margin: 56px 0 16px; padding-top: 32px; border-top: 1px solid var(--border);
+}
+.post-content h2::after { content: "."; color: var(--red); }
+.post-content a { box-shadow: none; border-bottom: 1px solid var(--red); color: var(--primary); }
+.post-content a:hover { color: var(--red); }
+.post-content blockquote { border-inline-start: 3px solid var(--red); color: var(--primary); }
+.toc { border-radius: var(--radius); background: #f7f7f9; border: 0; }
+.toc details summary { font-weight: 700; }
+.toc + .post-content h2:first-of-type { border-top: 0; }
+
+/* Tableaux */
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) {
+  display: table; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55;
+}
+.post-content table th, .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+  text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--border); min-width: 0;
+}
+.post-content table th { font-size: 12px; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: .06em; }
+.post-content table td:first-child { font-weight: 600; color: var(--primary); }
+
+/* Blocs de la page À propos */
+.post-content .lead { font-size: 22px; line-height: 1.5; color: var(--primary); }
+.post-content .callout {
+  font-size: clamp(24px, 3.4vw, 32px); line-height: 1.25; font-weight: 800; letter-spacing: -.02em;
+  color: var(--primary); padding-left: 20px; border-left: 3px solid var(--red);
+}
+.post-content .keywords { font-size: 15px; line-height: 2; color: var(--secondary); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1.4em 0; }
+.post-content a.card {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 15px; line-height: 1.55; color: var(--secondary); transition: border-color .2s;
+}
+.post-content a.card strong { font-size: 18px; color: var(--primary); }
+.post-content a.card:hover { border-color: var(--red); color: var(--secondary); }
+
+/* Ikigai */
+.ikigai { margin: 1.6em -40px 0; }
+.ikigai svg { display: block; width: 100%; height: auto; color: var(--primary); }
+.ikigai .ik-title { font-size: 16px; font-weight: 800; fill: var(--primary); }
+.ikigai .ik-item { font-size: 14.5px; fill: var(--content); }
+.ikigai .ik-zone { font-size: 11px; font-weight: 700; fill: var(--secondary); letter-spacing: .1em; text-transform: uppercase; }
+.ikigai .ik-centre { font-size: 22px; font-weight: 800; fill: var(--primary); }
+.ikigai .ik-centre-txt { font-size: 14.5px; font-weight: 600; fill: var(--primary); }
+.ikigai .ik-verbs { font-size: 11.5px; fill: var(--secondary); }
+.ik-grid { display: none; grid-template-columns: 1fr; gap: 12px; margin-top: 1.6em; }
+.ik-grid div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: #f7f7f9; border-radius: var(--radius); font-size: 15px; line-height: 1.55; }
+.ik-grid strong { color: var(--primary); }
+
+/* Pied de page */
+.footer { color: var(--secondary); font-size: 13px; }
+.footer a { color: var(--primary); }
+
+@media (max-width: 600px) {
+  .header-nav { padding: 0 16px; }
+  #menu { column-gap: 14px; }
+  #menu a { font-size: 14px; }
+  .home-info { margin: 40px 0 32px; }
+  .post-entry { padding: 20px; }
+  .post-content { font-size: 17px; }
+  .cards { grid-template-columns: 1fr; }
+  .ikigai { margin: 1.4em -12px 0; }
+  .ik-grid { display: grid; }
+  .post-content table thead { display: none; }
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight),
+  .post-content table tbody, .post-content table tr, .post-content table td { display: block; width: 100%; }
+  .post-content table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td { border: 0; padding: 2px 0; }
+}
+
+.post-title { display: block; }
+.page-header h1:has(svg)::after { content: none; }
+.post-title::after { content: none; }
+#menu { scrollbar-width: none; }
+#menu::-webkit-scrollbar { display: none; }

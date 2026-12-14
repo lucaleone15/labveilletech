@@ -1,7 +1,0 @@
-{{- $current := . }}
-{{- range .Site.Menus.main }}
-{{- $on := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
-{{- if and (eq .PageRef "/posts") (eq $current.Section "posts") }}{{ $on = true }}{{ end }}
-{{- if and (eq .PageRef "/posts") (in (slice "categories" "tags") $current.Type) }}{{ $on = true }}{{ end }}
-<a href="{{ .URL }}"{{ if $on }} class="on" aria-current="page"{{ end }}>{{ .Name }}</a>
-{{- end }}

@@ -5,9 +5,6 @@ weight: 4
 categories: ["Expertise"]
 tags: ["human-centered AI", "recherche utilisateur"]
 summary: "Comment je me sers des LLM pour apprendre l'UX et l'IA, ce qu'ils font bien, et pourquoi je ne les crois pas sur parole."
-cover:
-  word: "LLM"
-  motif: "bulles"
 ---
 
 J'utilise des LLM pour apprendre. Pas pour qu'ils pensent à ma place, mais comme un partenaire de révision disponible à toute heure. Dans un domaine comme le mien, l'UX et l'IA, c'est pratique. Et c'est aussi un piège si on ne fait pas attention.

@@ -1,8 +1,0 @@
-{{ define "main" }}
-<section class="page-head"><h1 class="h1">{{ .Title }}<span class="dot">.</span></h1></section>
-<ol class="posts">
-  {{- range $i, $t := .Data.Terms.Alphabetical }}
-  <li><a href="{{ $t.Page.RelPermalink }}"><span class="n">{{ printf "%02d" (add $i 1) }}</span><span class="t">{{ $t.Page.LinkTitle }}</span><span class="c">{{ $t.Count }} article{{ if gt $t.Count 1 }}s{{ end }}</span></a></li>
-  {{- end }}
-</ol>
-{{ end }}

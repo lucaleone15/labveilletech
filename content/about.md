@@ -1,12 +1,14 @@
 ---
 title: "À propos"
 description: "Mon domaine de veille, mon Ikigai, mon classement et comment ce site est fait."
+ShowToc: true
+TocOpen: true
+ShowBreadCrumbs: false
+hideMeta: true
 ---
 
 Je m'appelle Luca Leone. Ce site est mon lab de veille pour le cours M53.
 {.lead}
-
-{{< sommaire >}}
 
 ## Moi
 
@@ -72,17 +74,19 @@ Mon ordre actuel :
 
 J'écris mes articles en Markdown. [Hugo](https://gohugo.io/) les transforme en pages HTML. Le code est sur GitHub. À chaque push sur `main`, une GitHub Action construit le site avec `hugo --minify` et publie le résultat sur la branche `gh-pages`. GitHub Pages le sert ensuite.
 
-Le thème est [Bear Blog](https://github.com/janraasch/hugo-bearblog/), copié directement dans le dossier `themes/` du site, sans sous-module Git. Je l'ai choisi avec les critères du cours.
+Le thème est [PaperMod](https://github.com/adityatelange/hugo-PaperMod/), copié directement dans le dossier `themes/` du site, sans sous-module Git. Je l'ai choisi avec les critères du cours.
 
-| Critère | Bear Blog |
+| Critère | PaperMod |
 |---|---|
-| Communauté | Plus de 1 500 étoiles sur GitHub. |
-| Dépendances | Aucune. |
-| Quantité de code | Très peu : le thème ne charge ni JavaScript ni feuille de style externe. |
-| Derniers commits | Novembre 2026. |
-| Design | Volontairement neutre, ce qui me laisse l'habiller. |
+| Communauté | Plus de 14 000 étoiles sur GitHub. |
+| Dépendances | Aucune : tout passe par Hugo. |
+| Quantité de code | Léger : un peu de JavaScript, surtout pour la recherche. |
+| Derniers commits | Décembre 2026. |
+| Fonctions | Recherche, catégories, tags, sommaire, temps de lecture, fil d'Ariane. |
 
-Par-dessus, j'ai ajouté une feuille de style et quelques gabarits à moi, sans toucher au thème. Ils reprennent l'esprit de mon portfolio : fond blanc, une seule police (Plus Jakarta Sans), un seul accent rouge. Un design minimaliste, centré sur la lecture, me semble cohérent avec un domaine qui parle de comprendre les gens avant de décorer l'interface.
+J'avais d'abord pris Bear Blog, plus minimal. Mais pour un blog de veille, retrouver un article compte. PaperMod offre la recherche et le classement sans que j'aie à les coder.
+
+Par-dessus, j'ai ajouté une feuille de style à moi, sans toucher au thème. Elle reprend l'esprit de mon portfolio : fond blanc, une seule police (Plus Jakarta Sans), un seul accent rouge. Un design minimaliste, centré sur la lecture, me semble cohérent avec un domaine qui parle de comprendre les gens avant de décorer l'interface.
 
 ## Pourquoi Hugo
 
@@ -97,9 +101,9 @@ Le cours définit la dette technique comme l'accumulation des risques pris tout 
 | Choix | Type | Pourquoi |
 |---|---|---|
 | Hugo | Inévitable | Un bon choix aujourd'hui, mais rien ne garantit que ce soit encore le meilleur dans quelques années. |
-| Thème copié et mes gabarits | Assumée | Le thème est copié dans le dépôt, pas en sous-module : le site ne dépend plus du dépôt de Bear Blog pour se construire, mais il ne reçoit plus les mises à jour de Bear Blog. Et j'ai remplacé une partie de ses gabarits. |
+| Thème copié et ma feuille de style | Assumée | Le thème est copié dans le dépôt, pas en sous-module : le site ne dépend plus du dépôt de PaperMod pour se construire, mais il ne reçoit plus ses mises à jour. Et mon CSS s'appuie sur ses classes : si je le mets à jour, je devrai vérifier l'affichage. |
 | Versions figées | Assumée | Hugo 0.172.2 et des actions GitHub en version fixe. Le site reste stable, mais je devrai les mettre à jour à la main. |
-| Script de recherche et de filtre | Assumée | J'ai ajouté un petit script JavaScript à la page Articles. Sans lui, la liste reste complète, mais c'est du code de plus à maintenir. |
+| JavaScript de la recherche | Assumée | La page Recherche a besoin de JavaScript et d'un index des articles. Sans JavaScript, elle ne marche pas, mais les catégories et les tags restent là pour trier. |
 | Hébergement GitHub Pages | Inévitable | Mon site dépend d'une plateforme dont je ne contrôle ni les conditions ni l'avenir. |
 | Pipeline GitHub Actions | Assumée | Il automatise la publication, mais il dépend de GitHub et d'actions maintenues par d'autres. |
 

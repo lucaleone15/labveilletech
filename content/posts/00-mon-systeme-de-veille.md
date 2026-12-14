@@ -5,9 +5,6 @@ weight: 5
 categories: ["Communication"]
 tags: ["centré sur l'humain", "besoins utilisateurs"]
 summary: "Où, comment et auprès de qui je capte mes signaux, et ce que je fais pour ne pas m'enfermer dans une bulle."
-cover:
-  word: "Veille"
-  motif: "ondes"
 ---
 
 Un système d'écoute, c'est la réponse à une question simple : où, comment et auprès de qui j'obtiens un signal. Le cours insiste sur une distinction que je trouve utile. D'un côté l'émetteur, la personne ou l'organisation qui dit quelque chose. De l'autre le canal, le moyen par lequel ça m'arrive. Nielsen Norman Group est un émetteur. Sa newsletter, son podcast et ses vidéos sont trois canaux différents. Si un canal disparaît, je peux garder l'émetteur.

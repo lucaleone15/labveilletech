@@ -6,9 +6,6 @@ categories: ["Technique"]
 tags: ["centré sur l'humain", "besoins utilisateurs"]
 source_url: "https://www.nngroup.com/articles/liquid-glass/"
 summary: "Avec iOS 26, Apple lance un nouveau langage visuel transparent, comme du verre. NN/g estime que l'utilisabilité en souffre."
-cover:
-  word: "Liquid Glass"
-  motif: "verre"
 ---
 
 ## Le fait
