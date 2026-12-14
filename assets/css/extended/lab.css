@@ -366,3 +366,10 @@ html { scroll-behavior: smooth; }
 #theme-toggle:hover { color: var(--primary); background: var(--hover); }
 #theme-toggle svg { width: 16px; height: 16px; }
 .ik-hole { fill: var(--theme); }
+/* Bouton clair/foncé : un petit rond, sans s'étirer sur la hauteur de la barre */
+.logo-switches { align-items: center; }
+.logo-switches > * { min-height: 0; }
+#theme-toggle {
+  width: 30px; height: 30px; min-height: 0; padding: 0; align-self: center;
+  display: inline-grid; place-items: center; border-radius: 50%; line-height: 1;
+}
