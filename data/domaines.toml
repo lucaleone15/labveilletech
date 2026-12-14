@@ -1,0 +1,13 @@
+# Les 4 sous-domaines (catégories) et leur description, utilisés sur À propos et la page Catégories.
+[[liste]]
+nom = "Technique"
+desc = "Outils IA de design, prototypage IA, agents IA, automatisation."
+[[liste]]
+nom = "Expertise"
+desc = "UX des IA, comprendre les besoins, confiance, accessibilité."
+[[liste]]
+nom = "Management"
+desc = "Product management, gestion de projet, stratégie digitale, AI Act et données."
+[[liste]]
+nom = "Communication"
+desc = "Vulgarisation, formation, écoute et empathie, contenu génératif."

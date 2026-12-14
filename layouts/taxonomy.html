@@ -1,0 +1,17 @@
+{{- define "main" }}
+{{- /* Liste des catégories ou des tags, en lignes façon base Notion. */}}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+{{- $desc := dict }}
+{{- range hugo.Data.domaines.liste }}{{ $desc = merge $desc (dict (lower .nom) .desc) }}{{ end }}
+<ul class="terms-list">
+  {{- range .Data.Terms.Alphabetical }}
+  {{- with .Page }}
+  <li><a href="{{ .RelPermalink }}">
+    <span class="tl-name">{{ .LinkTitle }}</span>
+    {{- with index $desc (lower .LinkTitle) }}<span class="tl-desc">{{ . }}</span>{{ end }}
+    <span class="tl-count">{{ len .Pages }} {{ cond (gt (len .Pages) 1) "articles" "article" }}</span>
+  </a></li>
+  {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

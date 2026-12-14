@@ -191,3 +191,25 @@ html { scroll-behavior: smooth; }
   .post-content table tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
   .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td { border: 0; padding: 2px 0; }
 }
+
+/* Pages Catégories et Tags : lignes façon base Notion */
+.terms-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.terms-list li { margin: 0; }
+.terms-list a {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name count" "desc count";
+  column-gap: 16px; align-items: center;
+  padding: 14px 12px; border-bottom: 1px solid var(--border); transition: background .15s;
+}
+.terms-list a:hover { background: var(--soft); }
+.tl-name { grid-area: name; font-size: 16px; font-weight: 600; color: var(--primary); }
+.tl-desc { grid-area: desc; font-size: 14px; color: var(--secondary); margin-top: 2px; }
+.tl-count { grid-area: count; font-size: 13px; color: var(--secondary); white-space: nowrap; }
+
+/* Résultats de recherche : mêmes lignes que les listes */
+.searchResults { gap: 0; border-top: 1px solid var(--border); }
+.searchResults li {
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none;
+  padding: 12px; font-size: 15px; color: var(--primary);
+}
+.searchResults li:hover, .searchResults li:focus-within { transform: none; background: var(--soft); border-color: var(--border); }
+.searchResults li .entry-link:focus { outline-offset: 0; }
