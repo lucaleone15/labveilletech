@@ -246,3 +246,13 @@ html { scroll-behavior: smooth; }
 }
 .home-info .entry-content p.scroll a:hover { background: var(--red); border: 0; color: #fff; }
 .home-info .entry-content p.scroll a:active { transform: scale(.98); }
+
+/* Menu : pas de fond, juste la couleur ; un petit trait rouge sous la page active */
+#menu li a { position: relative; background: none; padding: 0 8px; }
+#menu li a:hover { background: none; color: var(--primary); }
+#menu .active { background: none; color: var(--primary); font-weight: 600; }
+#menu .active::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px;
+  height: 2px; border-radius: 1px; background: var(--red);
+}
+@media (max-width: 600px) { #menu li a { padding: 0 5px; } #menu .active::after { left: 5px; right: 5px; } }
